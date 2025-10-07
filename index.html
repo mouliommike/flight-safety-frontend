@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Safety Coach AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>✈️ Flight Safety Coach AI</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <button id="loginBtn" class="nav-button">Login</button>
+                <button id="registerBtn" class="nav-button primary">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="authForms">
+                <div id="loginForm">
+                    <h3>Login to Your Account</h3>
+                    <form id="loginFormElement">
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                        <button type="submit">Login</button>
+                    </form>
+                    <p>Don't have an account? <a href="#" id="showRegister">Sign up</a></p>
+                </div>
+                <div id="registerForm" style="display: none;">
+                    <h3>Create Account</h3>
+                    <form id="registerFormElement">
+                        <input type="text" id="registerName" placeholder="Full Name" required>
+                        <input type="email" id="registerEmail" placeholder="Email" required>
+                        <input type="password" id="registerPassword" placeholder="Password" required>
+                        <select id="userType">
+                            <option value="student">Student Pilot</option>
+                            <option value="pilot">Licensed Pilot</option>
+                            <option value="instructor">Flight Instructor</option>
+                            <option value="enthusiast">Aviation Enthusiast</option>
+                        </select>
+                        <button type="submit">Create Account</button>
+                    </form>
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Your Virtual Flight Safety Instructor</h1>
+            <p>AI-powered aviation safety coaching for students, pilots, and enthusiasts</p>
+            <div class="hero-buttons">
+                <button id="startFreeBtn" class="btn primary">Start Free</button>
+                <button class="btn secondary">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Interface (hidden initially) -->
+    <div id="chatInterface" class="chat-interface" style="display: none;">
+        <div class="chat-header">
+            <h3>✈️ Flight Safety Coach</h3>
+            <div class="user-info">
+                <span id="userName"></span>
+                <span id="premiumBadge" class="premium-badge" style="display: none;">PREMIUM</span>
+                <button id="logoutBtn" class="btn secondary">Logout</button>
+            </div>
+        </div>
+        <div class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+                <div class="message ai">
+                    <strong>Flight Safety Coach:</strong> Welcome! I'm your virtual flight instructor. Ask me about CRM, TEM, human factors, or any aviation safety topic.
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask about flight safety, CRM, TEM, human factors...">
+                <button id="sendBtn" class="btn primary">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Flight Safety Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🚨 CRM Coaching</h3>
+                    <p>Crew Resource Management training with real-world scenarios and communication strategies</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚠️ TEM Framework</h3>
+                    <p>Threat and Error Management interactive learning and risk assessment</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👤 Human Factors</h3>
+                    <p>Understand human performance limitations and decision making in aviation</p>
+                </div>
+                <div class="feature-card premium-feature">
+                    <h3>📊 Case Studies</h3>
+                    <p>Real NTSB/FAA incident analysis and lessons learned (Premium)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Choose Your Plan</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/month</span></div>
+                    <ul>
+                        <li>✓ Basic safety concepts</li>
+                        <li>✓ Limited AI responses</li>
+                        <li>✓ Community support</li>
+                        <li>✗ Detailed case studies</li>
+                    </ul>
+                    <button class="btn secondary">Current Plan</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <h3>Premium</h3>
+                    <div class="price">$9<span>/month</span></div>
+                    <ul>
+                        <li>✓ Everything in Free</li>
+                        <li>✓ Detailed case studies</li>
+                        <li>✓ Real NTSB reports</li>
+                        <li>✓ Interactive scenarios</li>
+                        <li>✓ Priority support</li>
+                    </ul>
+                    <button id="upgradeBtn" class="btn primary">Upgrade to Premium</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Upgrade to Premium</h3>
+            <div class="payment-info">
+                <p>Get full access to all features for $9/month</p>
+                <button id="simulatePayment" class="btn primary">Simulate Payment ($9/month)</button>
+                <p class="note">Note: This is a demo. In production, real Stripe payment would be integrated.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Flight Safety Coach AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
